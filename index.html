@@ -1144,7 +1144,7 @@
             </li>
             <li class="voucher bonus" id="bonusRow">
               <span class="voucher-no">★</span>
-              <div class="voucher-body"><h3 class="voucher-title">隐藏奖励</h3><p class="voucher-desc">看完并点击所有按钮后解锁</p></div>
+              <div class="voucher-body"><h3 class="voucher-title">隐藏奖励</h3><p class="voucher-desc">看完所有章节并点过内容按钮后解锁</p></div>
               <span class="voucher-state">未解锁</span>
             </li>
           </ol>
@@ -1711,11 +1711,14 @@
     row.classList.add("is-new");
     window.setTimeout(() => row.classList.remove("is-new"), 1200);
   }
-  function syncBonus(unlocked, progress){
+  function syncBonus(unlocked, progress, missing){
     if(!bonusRow) return;
     bonusRow.classList.toggle("unlocked", unlocked);
     const desc = $(".voucher-desc", bonusRow), state = $(".voucher-state", bonusRow);
-    if(desc) desc.textContent = unlocked ? "微信找我领取红包。" : "看完并点击所有按钮后解锁" + (progress ? "（" + progress + "）" : "");
+    let text = unlocked ? "微信找我领取红包。" : "看完所有章节并点过内容按钮后解锁";
+    if(!unlocked && progress) text += "（" + progress + "）";
+    if(!unlocked && missing) text += " 还差：" + missing;
+    if(desc) desc.textContent = text;
     if(state) state.textContent = unlocked ? "已解锁" : "未解锁";
   }
   function revealVoucher(id, opts){
@@ -2885,7 +2888,7 @@
     const LIGHT_CAPTION = "陈婉莹腾出右手，用打火机点亮蜡烛。";
     const LIT_CAPTION = "蜡烛点好了，点一下“接下蛋糕”递给谢微。";
     const TAKE_CAPTION = "谢微接过了蛋糕。";
-    const FINAL_CAPTION = "谢微接过蛋糕，接下来该吹灭蜡烛许愿了";
+    const FINAL_CAPTION = "谢微接过蛋糕，接下来该吹灭蜡烛许愿了。往下滑，蜡烛在下面。";
     const BTN_START = "递蛋糕";
     const BTN_LIGHT = "点火";
     const BTN_TAKE = "接下蛋糕";
@@ -3098,6 +3101,7 @@
     const keySet = new Set();
     allButtons.forEach((btn, i) => {
       if(btn.closest("#gate") || btn.closest("#linyao-opener")) return;
+      if(btn.classList.contains("nav-tab") || btn.id === "musicBtn") return;
       if(isReplayButton(btn)) return;
       let key;
       if(btn.id) key = "id:" + btn.id;
@@ -3112,7 +3116,16 @@
       }
       if(keySet.has(key)) key += ":" + i;
       keySet.add(key);
-      required.push({ el:btn, key });
+      let label;
+      if(btn.classList.contains("candle")) label = "第" + (candleEls.indexOf(btn) + 1) + "根蜡烛";
+      else if(btn.classList.contains("ornament")) label = "第" + (ornaments.indexOf(btn) + 1) + "个挂饰";
+      else if(btn.id === "catSpot") label = "小猫";
+      else if(btn.id === "giftSpot") label = "礼物";
+      else if(btn.id === "finaleNoteBtn") label = "一些交代";
+      else if(btn.id === "noteCloseBtn") label = "收好";
+      else if(btn.id === "generateWishTreeBtn") label = "生成许愿树";
+      else label = ((btn.textContent || "").replace(/\s+/g, " ").trim() || btn.getAttribute("aria-label") || "按钮");
+      required.push({ el:btn, key, label });
     });
     const requiredMap = new Map(required.map(item => [item.el, item.key]));
     const requiredKeys = new Set(required.map(item => item.key));
@@ -3130,7 +3143,11 @@
     function renderReward(flash){
       const ready = rewardReady();
       const progress = "章节 " + seenSections.size + "/" + sectionKeys.length + " · 按钮 " + clickedButtons.size + "/" + required.length;
-      syncBonus(ready, progress);
+      const missing = !ready && seenSections.size === sectionKeys.length
+        ? required.filter(item => !clickedButtons.has(item.key)).map(item => item.label)
+        : [];
+      const missingText = missing.length ? missing.slice(0, 4).join("、") + (missing.length > 4 ? " 等" : "") : "";
+      syncBonus(ready, progress, missingText);
       if(ready && !unlocked && flash){
         flashRow(bonusRow);
         announce("整张卡看完了，所有按钮也都点过了，隐藏奖励解锁。");
@@ -3172,6 +3189,17 @@
       saveReward();
       renderReward(true);
     }, true);
+    const noteDialog = document.getElementById("noteDialog");
+    const noteCloseBtn = document.getElementById("noteCloseBtn");
+    if(noteDialog && noteCloseBtn){
+      noteDialog.addEventListener("close", function(){
+        const key = requiredMap.get(noteCloseBtn);
+        if(!key || clickedButtons.has(key)) return;
+        clickedButtons.add(key);
+        saveReward();
+        renderReward(true);
+      });
+    }
   })();
 
   /* start */
