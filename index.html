@@ -489,6 +489,8 @@
 
   /* ---------- 04 listening corner ---------- */
   .record-corner{margin:clamp(28px,4vw,46px) auto 0;max-width:900px}
+  .scene-cake .record-corner{margin-top:0}
+  .scene-cake .record-corner + .scene-head{margin-top:clamp(26px,4vw,44px)}
   .record-corner-head{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;margin:0 auto 18px}
   .record-kicker{margin:0;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
   .record-corner-title{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.7vw,30px);line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
@@ -867,11 +869,6 @@
 
   <section class="scene scene-paper scene-cake" id="cake" data-scene="cake" aria-labelledby="cakeTitle">
     <div class="wrap">
-      <header class="scene-head center">
-        <p class="eyebrow reveal">02 — 生日蛋糕</p>
-        <h2 class="display reveal" id="cakeTitle" tabindex="-1" style="--d:.05s">先把蛋糕递给你。</h2>
-        <p class="lede reveal" style="--d:.1s">陈婉莹端着蛋糕走到你面前，递给你之后，再点一下“点火”点亮蜡烛；点亮后再点“接下蛋糕”，谢微就接过蛋糕。</p>
-      </header>
       <section class="record-corner reveal" aria-labelledby="recordCornerTitle">
         <div class="record-corner-head">
           <p class="record-kicker">留声机 · 唱片箱</p>
@@ -964,6 +961,11 @@
         </div>
         <audio id="rpAudio" preload="metadata" playsinline></audio>
       </section>
+      <header class="scene-head center">
+        <p class="eyebrow reveal">02 — 生日蛋糕</p>
+        <h2 class="display reveal" id="cakeTitle" tabindex="-1" style="--d:.05s">先把蛋糕递给你。</h2>
+        <p class="lede reveal" style="--d:.1s">陈婉莹端着蛋糕走到你面前，递给你之后，再点一下“点火”点亮蜡烛；点亮后再点“接下蛋糕”，谢微就接过蛋糕。</p>
+      </header>
       <div class="handoff" id="handoff">
         <div class="handoff-stage" id="handoffStage" role="img" aria-label="照片头像配手绘小人的陈婉莹双手端着生日蛋糕，走向站着不动的谢微，腾出右手点亮五根蜡烛，谢微再接过蛋糕">
           <div class="duo-person duo-cy">
