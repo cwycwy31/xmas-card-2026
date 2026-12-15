@@ -487,6 +487,135 @@
   .wish-meta{display:block;margin-top:6px;font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:var(--ink-mute)}
   @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
+  /* ---------- 04 listening corner ---------- */
+  .record-corner{margin:clamp(26px,4vw,42px) auto 0;max-width:960px}
+  .record-corner-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 3px 12px}
+  .record-kicker{margin:0 0 6px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+  .record-corner-title{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(21px,2.7vw,30px);line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+  .record-corner-note{margin:0 0 3px;font-size:12px;line-height:1.5;letter-spacing:.04em;color:var(--ink-mute)}
+  .record-panel{
+    position:relative;isolation:isolate;overflow:hidden;padding:clamp(14px,2.2vw,20px);border-radius:10px;color:var(--cream);
+    background:
+      radial-gradient(110% 82% at 100% 0%,rgba(217,164,65,.20),transparent 52%),
+      radial-gradient(100% 90% at 0% 100%,rgba(169,201,182,.08),transparent 56%),
+      linear-gradient(140deg,#173e30 0%,#0e2c22 64%,#12372a 100%);
+    border:1px solid rgba(240,205,132,.28);
+    box-shadow:0 30px 50px -32px rgba(8,28,20,.7),inset 0 1px 0 rgba(246,239,226,.09);
+  }
+  .record-panel::before{
+    content:"";position:absolute;inset:0;z-index:-1;opacity:.16;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+  .record-panel::after{content:"";position:absolute;inset:7px;z-index:0;border:1px solid rgba(240,205,132,.14);border-radius:6px;pointer-events:none}
+  .record-panel > *{position:relative;z-index:1}
+  .record-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;margin-bottom:clamp(12px,2vw,18px);border-bottom:1px solid rgba(246,239,226,.14);font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,239,226,.48)}
+  .record-top b{font-weight:600;color:var(--gold-soft)}
+  .record-main{display:grid;grid-template-columns:minmax(210px,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(16px,3vw,32px)}
+  .record-deck{
+    position:relative;width:min(100%,270px);aspect-ratio:1.17;margin:0 auto;border-radius:9px;overflow:hidden;
+    background:
+      linear-gradient(118deg,rgba(255,255,255,.12),transparent 28%),
+      repeating-linear-gradient(103deg,rgba(0,0,0,.11) 0 1px,transparent 1px 8px),
+      linear-gradient(145deg,#704d38 0%,#452e22 58%,#2e1e17 100%);
+    box-shadow:0 18px 30px -18px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,240,215,.2),inset 0 0 0 1px rgba(240,205,132,.16);
+  }
+  .record-deck::after{content:"";position:absolute;inset:8px;border:1px solid rgba(246,239,226,.11);border-radius:5px;pointer-events:none}
+  .record-platter{position:absolute;left:8%;top:14%;width:68%;aspect-ratio:1;border-radius:50%;background:#080909;box-shadow:0 9px 16px rgba(0,0,0,.55),inset 0 0 0 4px #1c1b19,inset 0 0 0 5px rgba(240,205,132,.2)}
+  .record-disc{position:absolute;inset:5%;border-radius:50%;background:
+      radial-gradient(circle at 50% 50%,rgba(255,255,255,.16) 0 2%,transparent 2.5%),
+      repeating-radial-gradient(circle at 50% 50%,#080909 0 2px,#181817 2px 3px,#070808 3px 5px);
+    animation:recordSpin 12s linear infinite;animation-play-state:paused;will-change:transform;
+  }
+  .record-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 205deg,transparent 0 22%,rgba(255,255,255,.09) 28%,transparent 37% 64%,rgba(255,255,255,.05) 71%,transparent 80%);mix-blend-mode:screen;pointer-events:none}
+  .record-label{
+    position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#d7b16a center/cover no-repeat;
+    box-shadow:0 0 0 1px rgba(18,12,8,.8),inset 0 0 0 2px rgba(246,239,226,.28),inset 0 0 20px rgba(0,0,0,.16);
+  }
+  .record-label::after{content:"";position:absolute;left:50%;top:50%;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#1a140f;box-shadow:0 0 0 1px rgba(246,239,226,.35)}
+  .record-panel.is-playing .record-disc{animation-play-state:running}
+  @keyframes recordSpin{to{transform:rotate(360deg)}}
+  .record-tonearm{position:absolute;right:1%;top:0;width:44%;height:94%;overflow:visible;pointer-events:none;transform-origin:76% 14%;transform:rotate(-16deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 5px rgba(0,0,0,.36))}
+  .record-panel.is-playing .record-tonearm{transform:rotate(-1deg)}
+  .record-knob{position:absolute;right:12%;bottom:10%;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#f6e1ac,#c38f43 55%,#63451f);box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,243,207,.35)}
+  .record-knob::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:8px;border-radius:2px;background:rgba(55,35,15,.75);transform:translate(-50%,-100%) rotate(28deg);transform-origin:50% 100%}
+  .record-mark{position:absolute;left:5%;bottom:8%;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:rgba(246,239,226,.38)}
+  .record-side{min-width:0}
+  .record-now{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,239,226,.66)}
+  .record-now #rpStatus{color:var(--gold-soft)}
+  .record-bars{display:inline-flex;align-items:flex-end;gap:2px;width:17px;height:11px}
+  .record-bars i{display:block;flex:1;height:70%;background:var(--gold-soft);transform-origin:50% 100%;transform:scaleY(.45);opacity:.65}
+  .record-panel.is-playing .record-bars i{animation:recordBar 1.05s ease-in-out infinite;opacity:1}
+  .record-panel.is-playing .record-bars i:nth-child(2){animation-delay:-.35s}
+  .record-panel.is-playing .record-bars i:nth-child(3){animation-delay:-.15s}
+  .record-panel.is-playing .record-bars i:nth-child(4){animation-delay:-.55s}
+  @keyframes recordBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+  .record-now-title{margin:10px 0 4px;font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,38px);line-height:1.12;letter-spacing:-.025em;color:var(--cream);overflow-wrap:anywhere}
+  .record-now-artist{margin:0;font-family:var(--sans);font-size:11px;line-height:1.5;letter-spacing:.08em;color:rgba(246,239,226,.56)}
+  .record-seek-row{display:flex;align-items:center;gap:10px;margin-top:18px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:rgba(246,239,226,.45)}
+  .record-seek-row > span{flex:none;min-width:29px}
+  .record-seek-row > span:last-child{text-align:right}
+  .record-seek{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:24px;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+  .record-seek:disabled{opacity:.4;cursor:default}
+  .record-seek::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold-soft) 0 var(--fill,0%),rgba(246,239,226,.17) var(--fill,0%) 100%)}
+  .record-seek::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4.5px;border-radius:50%;border:2px solid var(--gold);background:var(--cream);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+  .record-seek::-moz-range-track{height:2px;border-radius:2px;background:rgba(246,239,226,.17)}
+  .record-seek::-moz-range-progress{height:2px;border-radius:2px;background:var(--gold-soft)}
+  .record-seek::-moz-range-thumb{width:9px;height:9px;border-radius:50%;border:2px solid var(--gold);background:var(--cream);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+  .record-controls{display:flex;align-items:center;gap:12px;margin-top:8px}
+  .record-ctrl{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(246,239,226,.24);background:rgba(246,239,226,.035);color:var(--cream);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease,color .2s ease}
+  .record-ctrl svg{width:16px;height:16px;overflow:visible}
+  .record-ctrl:hover{background:rgba(246,239,226,.13);border-color:rgba(240,205,132,.62)}
+  .record-ctrl:active{transform:scale(.96)}
+  .record-ctrl.record-play{width:54px;height:54px;border:0;background:var(--gold-soft);color:var(--ink);box-shadow:0 7px 18px rgba(0,0,0,.28)}
+  .record-ctrl.record-play:hover{background:#ffe5ae}
+  .record-ctrl.record-play svg{width:19px;height:19px}
+  .record-ico-pause{display:none}
+  .record-panel.is-playing .record-ico-play{display:none}
+  .record-panel.is-playing .record-ico-pause{display:block}
+  .record-shelf{min-width:0;min-inline-size:0;border:0;border-top:1px solid rgba(246,239,226,.14);border-radius:0;margin:clamp(14px,2vw,20px) 0 0;padding:14px 0 0}
+  .record-shelf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,239,226,.46)}
+  .record-sleeves{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,12px)}
+  .record-radio{position:absolute;width:1px;height:1px;margin:-1px;padding:0;opacity:0;pointer-events:none}
+  .record-sleeve{display:flex;flex-direction:column;gap:6px;min-width:0;padding:4px;border:1px solid transparent;border-radius:6px;color:var(--cream);cursor:pointer;user-select:none;transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+  .record-sleeve:hover{background:rgba(246,239,226,.055)}
+  .record-sleeve:active{transform:scale(.985)}
+  .record-sleeve img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;background:#e8dfcf;box-shadow:0 8px 20px -10px rgba(0,0,0,.72)}
+  .record-sleeve.is-current{border-color:rgba(240,205,132,.62);background:rgba(246,239,226,.075);box-shadow:0 0 0 1px rgba(240,205,132,.1)}
+  .record-sleeve.is-current img{box-shadow:0 0 0 1px rgba(240,205,132,.32),0 8px 20px -10px rgba(0,0,0,.72)}
+  .record-sleeve-title{display:block;font-family:var(--sans);font-size:11.5px;font-weight:500;line-height:1.35;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .record-sleeve-artist{display:block;font-family:var(--sans);font-size:9.5px;line-height:1.35;letter-spacing:.02em;color:rgba(246,239,226,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .record-radio:focus-visible + .record-sleeve{outline:2px solid var(--gold-soft);outline-offset:2px}
+  .record-panel button:focus-visible{outline-color:var(--gold-soft)}
+  .record-seek:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
+  #rpAudio{display:none}
+  @media (max-width:860px){
+    .record-main{grid-template-columns:1fr;gap:22px}
+    .record-deck{width:min(100%,250px)}
+    .record-side{width:100%;max-width:540px;margin:0 auto}
+  }
+  @media (max-width:640px){
+    .record-corner-head{justify-content:center;text-align:center}
+    .record-corner-note{width:100%;margin:0;text-align:center}
+    .record-panel{padding:14px;border-radius:8px}
+    .record-panel::after{inset:5px;border-radius:5px}
+    .record-top{font-size:8px;letter-spacing:.14em}
+    .record-deck{width:min(100%,224px)}
+    .record-now{justify-content:center}
+    .record-now-title{font-size:clamp(24px,7vw,32px)}
+    .record-now-title,.record-now-artist{text-align:center}
+    .record-seek-row{margin-top:14px}
+    .record-controls{justify-content:center}
+    .record-shelf{padding-top:12px}
+    .record-sleeve{padding:3px;gap:5px}
+    .record-sleeve-title{font-size:12px}
+    .record-sleeve-artist{font-size:9.5px}
+    .record-top span{white-space:nowrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .record-panel.is-playing .record-disc,.record-panel.is-playing .record-bars i{animation:none}
+    .record-tonearm{transition:none}
+  }
+
   /* ---------- 04 birthday handoff ---------- */
   .handoff{margin:clamp(20px,3vw,34px) auto 0;max-width:960px}
   .handoff-stage{
@@ -775,6 +904,89 @@
         <h2 class="display reveal" id="cakeTitle" tabindex="-1" style="--d:.05s">先把蛋糕递给你。</h2>
         <p class="lede reveal" style="--d:.1s">陈婉莹端着蛋糕走到你面前，递给你之后，再点一下“点火”点亮蜡烛；点亮后再点“接下蛋糕”，谢微就接过蛋糕。</p>
       </header>
+      <section class="record-corner reveal" aria-labelledby="recordCornerTitle">
+        <div class="record-corner-head">
+          <div>
+            <p class="record-kicker">留声机 · 四张唱片</p>
+            <h3 class="record-corner-title" id="recordCornerTitle">先挑一张，放给你听。</h3>
+          </div>
+          <p class="record-corner-note">点唱片换歌，按播放开始。</p>
+        </div>
+        <div class="record-panel" id="recordPlayer">
+          <div class="record-top" aria-hidden="true"><span>留声机 <b>Listening Room</b></span><span>SIDE A · 33⅓ RPM</span></div>
+          <div class="record-main">
+            <div class="record-deck" aria-hidden="true">
+              <span class="record-platter"><span class="record-disc" id="recordDisc"><span class="record-label" id="recordLabel"></span></span></span>
+              <svg class="record-tonearm" viewBox="0 0 110 190" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rpArmMetal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f9e8bd"/><stop offset=".45" stop-color="#d5a75e"/><stop offset="1" stop-color="#6e4a21"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="84" cy="26" r="19" fill="#2b1b12" stroke="#d7a65a" stroke-width="2"/>
+                <circle cx="84" cy="26" r="11" fill="url(#rpArmMetal)"/>
+                <path d="M85 38C79 82 65 123 45 160" fill="none" stroke="#c4944e" stroke-width="7" stroke-linecap="round"/>
+                <path d="M85 38C79 82 65 123 45 160" fill="none" stroke="#f7e1ac" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+                <g transform="rotate(-17 45 160)">
+                  <rect x="26" y="153" width="38" height="14" rx="7" fill="#e5bd75" stroke="#553717" stroke-width="2"/>
+                  <circle cx="34" cy="160" r="3.2" fill="#332112"/>
+                </g>
+              </svg>
+              <span class="record-knob"></span>
+              <span class="record-mark">33⅓</span>
+            </div>
+            <div class="record-side">
+              <p class="record-now"><span class="record-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="rpStatus" aria-live="polite">准备好了</span></p>
+              <h4 class="record-now-title" id="rpTitle">doll</h4>
+              <p class="record-now-artist" id="rpArtist">名為幸福的迴響</p>
+              <div class="record-seek-row">
+                <span id="rpCurrent">0:00</span>
+                <input class="record-seek" id="rpSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="唱片播放进度" disabled>
+                <span id="rpTotal">2:37</span>
+              </div>
+              <div class="record-controls">
+                <button class="record-ctrl" id="rpPrev" type="button" aria-label="上一张唱片" title="上一张唱片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 5 9 12l10 7V5Z" fill="currentColor"/></svg></button>
+                <button class="record-ctrl record-play" id="rpPlay" type="button" aria-label="播放唱片" title="播放唱片">
+                  <svg class="record-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7V5Z" fill="currentColor"/></svg>
+                  <svg class="record-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+                </button>
+                <button class="record-ctrl" id="rpNext" type="button" aria-label="下一张唱片" title="下一张唱片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 5l10 7-10 7V5Z" fill="currentColor"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <fieldset class="record-shelf">
+            <legend class="sr-only">选择唱片</legend>
+            <div class="record-shelf-head"><span>唱片架</span><span>4 songs</span></div>
+            <div class="record-sleeves">
+              <input class="record-radio" type="radio" name="recordChoice" id="recordPick0" value="0">
+              <label class="record-sleeve" for="recordPick0" data-index="0">
+                <img data-cover="0" alt="">
+                <span class="record-sleeve-title">doll</span>
+                <span class="record-sleeve-artist">名為幸福的迴響</span>
+              </label>
+              <input class="record-radio" type="radio" name="recordChoice" id="recordPick1" value="1">
+              <label class="record-sleeve" for="recordPick1" data-index="1">
+                <img data-cover="1" alt="">
+                <span class="record-sleeve-title">遗失的心跳</span>
+                <span class="record-sleeve-artist">萧亚轩</span>
+              </label>
+              <input class="record-radio" type="radio" name="recordChoice" id="recordPick2" value="2">
+              <label class="record-sleeve" for="recordPick2" data-index="2">
+                <img data-cover="2" alt="">
+                <span class="record-sleeve-title">沉溺</span>
+                <span class="record-sleeve-artist">邹沛沛 / Pank</span>
+              </label>
+              <input class="record-radio" type="radio" name="recordChoice" id="recordPick3" value="3">
+              <label class="record-sleeve" for="recordPick3" data-index="3">
+                <img data-cover="3" alt="">
+                <span class="record-sleeve-title">Don't Go</span>
+                <span class="record-sleeve-artist">ZIV</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <audio id="rpAudio" preload="metadata" playsinline></audio>
+      </section>
       <div class="handoff" id="handoff">
         <div class="handoff-stage" id="handoffStage" role="img" aria-label="照片头像配手绘小人的陈婉莹双手端着生日蛋糕，走向站着不动的谢微，腾出右手点亮五根蜡烛，谢微再接过蛋糕">
           <div class="duo-person duo-cy">
@@ -1324,7 +1536,6 @@
     gateEnvelope.classList.remove("holding");
     holdFill.style.transform = "scaleX(1)";
     gate.classList.add("is-opening");
-    tryStartMusic();
     const r = gateEnvelope.getBoundingClientRect();
     burstConfetti(r.left + r.width / 2, r.top + r.height * .42, 36);
     sfxOpen();
@@ -1525,8 +1736,8 @@
     if(!musicBtn) return;
     musicBtn.classList.toggle("is-off", !on);
     musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    musicBtn.setAttribute("aria-label", on ? "关闭音乐" : "播放音乐");
-    musicBtn.title = on ? "关闭音乐" : "播放音乐";
+    musicBtn.setAttribute("aria-label", on ? "暂停唱片" : "播放唱片");
+    musicBtn.title = on ? "暂停唱片" : "播放唱片";
   }
   async function tryStartMusic(){
     try{
@@ -1536,17 +1747,179 @@
       setMusicUI(true);
     }catch(err){ setMusicUI(false); }
   }
-  if(musicBtn){
-    if(!(window.AudioContext || window.webkitAudioContext)){
-      musicBtn.disabled = true;
-      musicBtn.title = "这个浏览器放不了音乐";
-    }
-    musicBtn.addEventListener("click", async () => {
-      if(AU.on){ stopMusic(); setMusicUI(false); }
-      else { await tryStartMusic(); }
-    });
-  }
   setMusicUI(false);
+
+  /* ================= record player ================= */
+  (function initRecordPlayer(){
+    const player = $("#recordPlayer");
+    const audio = $("#rpAudio");
+    if(!player || !audio) return;
+    const RECORDS = [
+      { title:"doll", artist:"名為幸福的迴響", file:"audio/doll.mp3", cover:"audio/covers/doll.webp", duration:156.7 },
+      { title:"遗失的心跳", artist:"萧亚轩", file:"audio/lost.mp3", cover:"audio/covers/lost.webp", duration:216.9 },
+      { title:"沉溺", artist:"邹沛沛 / Pank", file:"audio/chenni.mp3", cover:"audio/covers/chenni.webp", duration:193.8 },
+      { title:"Don't Go", artist:"ZIV", file:"audio/dont-go.mp3", cover:"audio/covers/dontgo.webp", duration:199.3 }
+    ];
+    const PUBLIC_BASE = "https://cwycwy31.github.io/xmas-card-2026/";
+    const asset = p => (location.protocol === "file:" ? PUBLIC_BASE : "") + p;
+    const $rpTitle = $("#rpTitle"), $rpArtist = $("#rpArtist"), $rpStatus = $("#rpStatus");
+    const $rpCurrent = $("#rpCurrent"), $rpTotal = $("#rpTotal"), $rpSeek = $("#rpSeek");
+    const $rpPlay = $("#rpPlay"), $rpPrev = $("#rpPrev"), $rpNext = $("#rpNext");
+    const $rpLabel = $("#recordLabel");
+    const radios = $$(".record-radio", player);
+    const sleeves = $$(".record-sleeve", player);
+    const covers = $$("[data-cover]", player);
+    if(!$rpTitle || !$rpArtist || !$rpStatus || !$rpCurrent || !$rpTotal || !$rpSeek || !$rpPlay || !$rpPrev || !$rpNext) return;
+    let idx = Number(store.record);
+    if(!Number.isInteger(idx) || idx < 0 || idx >= RECORDS.length) idx = 0;
+    let loadedIdx = -1;
+    let sourceError = false;
+    const fmt = seconds => {
+      if(!Number.isFinite(seconds) || seconds < 0) seconds = 0;
+      seconds = Math.round(seconds);
+      const minutes = Math.floor(seconds / 60), rest = seconds % 60;
+      return minutes + ":" + (rest < 10 ? "0" : "") + rest;
+    };
+    function setStatus(text){ if($rpStatus) $rpStatus.textContent = text; }
+    function syncPlayUI(playing){
+      player.classList.toggle("is-playing", playing);
+      const label = playing ? "暂停唱片" : "播放唱片";
+      $rpPlay.setAttribute("aria-label", label);
+      $rpPlay.title = label;
+      setMusicUI(playing);
+    }
+    function syncSelection(){
+      const rec = RECORDS[idx];
+      if(!rec) return;
+      $rpTitle.textContent = rec.title;
+      $rpArtist.textContent = rec.artist;
+      $rpTotal.textContent = fmt(rec.duration);
+      $rpCurrent.textContent = "0:00";
+      $rpSeek.value = 0;
+      $rpSeek.style.setProperty("--fill", "0%");
+      $rpSeek.disabled = true;
+      if($rpLabel) $rpLabel.style.backgroundImage = 'url("' + asset(rec.cover) + '")';
+      radios.forEach((radio, i) => { radio.checked = i === idx; });
+      sleeves.forEach((sleeve, i) => { sleeve.classList.toggle("is-current", i === idx); });
+      syncPlayUI(false);
+      setStatus("按播放开始");
+    }
+    function updateProgress(){
+      const rec = RECORDS[idx];
+      if(!rec) return;
+      const ready = loadedIdx === idx && audio.readyState > 0 && Number.isFinite(audio.duration) && audio.duration > 0;
+      const duration = ready ? audio.duration : rec.duration;
+      const current = ready ? Math.min(audio.currentTime || 0, duration) : 0;
+      $rpCurrent.textContent = fmt(current);
+      $rpTotal.textContent = fmt(duration);
+      $rpSeek.disabled = !ready;
+      const percent = duration ? current / duration : 0;
+      if(!$rpSeek.matches(":active")) $rpSeek.value = Math.round(percent * 1000);
+      $rpSeek.style.setProperty("--fill", (percent * 100).toFixed(2) + "%");
+    }
+    function loadSource(){
+      if(loadedIdx === idx && audio.getAttribute("src")) return;
+      sourceError = false;
+      audio.src = asset(RECORDS[idx].file);
+      loadedIdx = idx;
+      audio.load();
+    }
+    function playCurrent(){
+      if(loadedIdx !== idx || !audio.getAttribute("src")) loadSource();
+      else if(audio.ended) audio.currentTime = 0;
+      const promise = audio.play();
+      if(promise && promise.catch){
+        promise.catch(() => {
+          if(audio.error){
+            sourceError = true;
+            setStatus("这张暂时放不出来");
+            syncPlayUI(false);
+          }
+        });
+      }
+    }
+    function selectRecord(next, shouldPlay){
+      next = ((next % RECORDS.length) + RECORDS.length) % RECORDS.length;
+      if(next === idx){
+        if(shouldPlay && audio.paused) playCurrent();
+        return;
+      }
+      if(!audio.paused) audio.pause();
+      idx = next;
+      loadedIdx = -1;
+      sourceError = false;
+      store.record = idx;
+      saveStore();
+      syncSelection();
+      if(shouldPlay) playCurrent();
+    }
+    covers.forEach(img => {
+      const i = Number(img.dataset.cover);
+      if(RECORDS[i]) img.src = asset(RECORDS[i].cover);
+    });
+    radios.forEach((radio, i) => radio.addEventListener("change", () => {
+      if(radio.checked) selectRecord(i, true);
+    }));
+    sleeves.forEach((sleeve, i) => sleeve.addEventListener("click", () => {
+      if(i === idx && audio.paused) playCurrent();
+    }));
+    $rpPrev.addEventListener("click", () => selectRecord(idx - 1, true));
+    $rpNext.addEventListener("click", () => selectRecord(idx + 1, true));
+    $rpPlay.addEventListener("click", () => {
+      if(audio.paused) playCurrent();
+      else audio.pause();
+    });
+    if(musicBtn) musicBtn.addEventListener("click", () => {
+      if(audio.paused) playCurrent();
+      else audio.pause();
+    });
+    $rpSeek.addEventListener("input", () => {
+      if($rpSeek.disabled) return;
+      const rec = RECORDS[idx];
+      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : rec.duration;
+      if(!duration || audio.readyState === 0) return;
+      const t = (Number($rpSeek.value) / 1000) * duration;
+      if(Number.isFinite(t)) audio.currentTime = t;
+      $rpCurrent.textContent = fmt(t);
+      $rpSeek.style.setProperty("--fill", (Number($rpSeek.value) / 10).toFixed(2) + "%");
+    });
+    audio.addEventListener("play", () => {
+      syncPlayUI(true);
+      setStatus("正在转起来…");
+    });
+    audio.addEventListener("playing", () => {
+      syncPlayUI(true);
+      setStatus("正在播放");
+    });
+    audio.addEventListener("waiting", () => {
+      if(!audio.paused) setStatus("正在转起来…");
+    });
+    audio.addEventListener("pause", () => {
+      syncPlayUI(false);
+      if(!sourceError) setStatus("已暂停");
+    });
+    audio.addEventListener("loadedmetadata", updateProgress);
+    audio.addEventListener("durationchange", updateProgress);
+    audio.addEventListener("timeupdate", updateProgress);
+    audio.addEventListener("ended", () => {
+      if(!sourceError) selectRecord(idx + 1, true);
+    });
+    audio.addEventListener("error", () => {
+      sourceError = true;
+      loadedIdx = -1;
+      syncPlayUI(false);
+      setStatus("这张暂时放不出来");
+      updateProgress();
+    });
+    window.addEventListener("xmas-open-opener", () => {
+      if(!audio.paused) audio.pause();
+    });
+    document.addEventListener("click", event => {
+      const trigger = event.target && event.target.closest ? event.target.closest("#openOpenerTab, #backToOpenerLink") : null;
+      if(trigger && !audio.paused) audio.pause();
+    }, true);
+    syncSelection();
+  })();
 
   function noisePass(freq, q, dur, vol, highpass){
     const ctx = resumeAudio();
