@@ -1751,6 +1751,7 @@
     if(!Number.isInteger(idx) || idx < 0 || idx >= RECORDS.length) idx = 0;
     let loadedIdx = -1;
     let sourceError = false;
+    let fallbackTried = false;
     const fmt = seconds => {
       if(!Number.isFinite(seconds) || seconds < 0) seconds = 0;
       seconds = Math.round(seconds);
@@ -1797,7 +1798,8 @@
     function loadSource(){
       if(loadedIdx === idx && audio.getAttribute("src")) return;
       sourceError = false;
-      audio.src = asset(RECORDS[idx].file);
+      fallbackTried = false;
+      audio.src = RECORDS[idx].file;
       loadedIdx = idx;
       audio.load();
     }
@@ -1807,10 +1809,9 @@
       const promise = audio.play();
       if(promise && promise.catch){
         promise.catch(() => {
-          if(audio.error){
-            sourceError = true;
-            setStatus("这张暂时放不出来");
+          if(audio.paused && !audio.error){
             syncPlayUI(false);
+            setStatus("点一下播放开始");
           }
         });
       }
@@ -1882,6 +1883,15 @@
       if(!sourceError) selectRecord(idx + 1, true);
     });
     audio.addEventListener("error", () => {
+      if(!fallbackTried){
+        fallbackTried = true;
+        loadedIdx = idx;
+        audio.src = PUBLIC_BASE + RECORDS[idx].file;
+        audio.load();
+        const retry = audio.play();
+        if(retry && retry.catch) retry.catch(() => {});
+        return;
+      }
       sourceError = true;
       loadedIdx = -1;
       syncPlayUI(false);
