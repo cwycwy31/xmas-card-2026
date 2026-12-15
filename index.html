@@ -948,7 +948,7 @@
                 <span class="record-sleeve-artist">ZIV</span>
               </label>
             </div>
-            <div class="record-crate-front" aria-hidden="true"><span>谢微的唱片</span></div>
+            <div class="record-crate-front" aria-hidden="true"><span>陈婉莹的唱片</span></div>
           </div>
           <div class="record-sr">
             <span id="rpStatus" class="sr-only" aria-live="polite">按播放开始</span>
@@ -3580,8 +3580,17 @@
   var docHtml = "";
   var leaving = false;
   var hideTimer = 0;
+  function createOpenerFrame(){
+    frame = document.createElement("iframe");
+    frame.id = "linyao-frame";
+    frame.title = "林爻3D圣诞贺卡开场";
+    frame.setAttribute("allow", "autoplay");
+    overlay.insertBefore(frame, continueBtn);
+    return frame;
+  }
   function showOpener(){
     if(!docHtml) return;
+    if(!frame) createOpenerFrame();
     if(hideTimer){
       window.clearTimeout(hideTimer);
       hideTimer = 0;
@@ -3606,7 +3615,8 @@
     hideTimer = window.setTimeout(function(){
       hideTimer = 0;
       overlay.style.display = "none";
-      try{ frame.srcdoc = ""; }catch(err){}
+      try{ if(frame) frame.remove(); }catch(err){}
+      frame = null;
       try{
         var app = document.getElementById("app");
         if(app) app.inert = false;
