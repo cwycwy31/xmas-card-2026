@@ -26,6 +26,40 @@
 <meta name="theme-color" content="#102e23">
 <title>给谢微的圣诞生日贺卡</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102e23'/%3E%3Cpath d='M32 9l6.3 12.8 14.1 2-10.2 10 2.4 14.1L32 41.2 19.4 47.9 21.8 33.8 11.6 23.8l14.1-2Z' fill='%23f0cd84'/%3E%3C/svg%3E">
+<style id="boot-loader-style">
+  #boot-loader{
+    position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;
+    padding:30px 22px;overflow:hidden;color:#f6efe2;isolation:isolate;
+    background:
+      radial-gradient(circle at 22% 17%, rgba(246,239,226,.55) 0 1.2px, transparent 1.7px),
+      radial-gradient(circle at 78% 26%, rgba(240,205,132,.5) 0 1.1px, transparent 1.7px),
+      radial-gradient(circle at 68% 73%, rgba(246,239,226,.3) 0 1.1px, transparent 1.7px),
+      radial-gradient(circle at 17% 78%, rgba(240,205,132,.36) 0 1.3px, transparent 1.9px),
+      radial-gradient(120% 86% at 50% -12%, rgba(71,139,109,.58) 0%, rgba(22,64,49,.22) 38%, transparent 72%),
+      linear-gradient(158deg,#174133 0%,#102e23 50%,#071b14 100%);
+    transition:opacity .6s ease,visibility .6s ease;
+  }
+  #boot-loader::before{content:"";position:absolute;inset:18px;border:1px solid rgba(240,205,132,.18);pointer-events:none}
+  #boot-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+  .boot-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:min(320px,100%);text-align:center}
+  .boot-card::before{content:"";position:absolute;left:50%;top:37%;width:340px;height:340px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(240,205,132,.11) 0%,rgba(240,205,132,0) 68%);pointer-events:none;z-index:-1}
+  .boot-kicker{margin:0 0 18px;font-family:"STKaiti","KaiTi","Kaiti SC",cursive;font-size:16px;line-height:1.4;letter-spacing:.12em;color:rgba(246,239,226,.72)}
+  .boot-envelope{width:clamp(154px,44vw,182px);height:auto;filter:drop-shadow(0 24px 30px rgba(2,12,9,.42));animation:bootFloat 4.8s ease-in-out infinite}
+  .boot-seal{transform-box:fill-box;transform-origin:center;animation:bootSealPulse 3.4s ease-in-out infinite}
+  .boot-title{margin:18px 0 0;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;font-size:clamp(26px,7.4vw,32px);font-weight:600;line-height:1.35;letter-spacing:.03em;color:#f6efe2}
+  .boot-note{margin:7px 0 0;font-family:"STKaiti","KaiTi","Kaiti SC",cursive;font-size:clamp(14px,4vw,16px);line-height:1.7;color:rgba(246,239,226,.6)}
+  .boot-bar{position:relative;width:148px;height:1px;margin-top:26px;background:rgba(246,239,226,.15);overflow:hidden}
+  .boot-bar::after{content:"";position:absolute;top:0;left:0;width:46%;height:100%;background:linear-gradient(90deg,rgba(240,205,132,0),#f0cd84 58%,#fff3d2);animation:bootSweep 1.7s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes bootFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-7px) rotate(.5deg)}}
+  @keyframes bootSealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes bootSweep{0%{transform:translateX(-120%)}100%{transform:translateX(250%)}}
+  @media (prefers-reduced-motion:reduce){
+    #boot-loader{transition-duration:.001ms}
+    .boot-envelope,.boot-seal,.boot-bar::after{animation:none}
+    .boot-bar::after{transform:none;left:28%}
+  }
+</style>
+<noscript><style>#boot-loader{display:none !important}</style></noscript>
 <style>
   :root{
     --pine:#143d2e;
@@ -777,6 +811,57 @@
 </style>
 </head>
 <body class="locked">
+
+<div id="boot-loader" role="status" aria-live="polite" aria-label="正在加载贺卡">
+  <div class="boot-card">
+    <p class="boot-kicker">给谢微</p>
+    <svg class="boot-envelope" viewBox="0 0 260 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="bootPaper" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#ecdfca"/>
+        </linearGradient>
+        <linearGradient id="bootFlap" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f0e3cf"/>
+        </linearGradient>
+        <linearGradient id="bootSeal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d96147"/><stop offset="1" stop-color="#9e3623"/>
+        </linearGradient>
+      </defs>
+      <g transform="rotate(-3 130 95)">
+        <rect x="24" y="38" width="212" height="128" rx="9" fill="url(#bootPaper)" stroke="#d7c5a6" stroke-width="1"/>
+        <path d="M25 46 L130 125 L235 46" fill="url(#bootFlap)" stroke="#d6c3a3" stroke-width="1"/>
+        <path d="M25 157 L100 100 M235 157 L160 100" fill="none" stroke="#d8c7a9" stroke-width="1.1" opacity=".8"/>
+        <g class="boot-seal">
+          <circle cx="130" cy="104" r="25" fill="url(#bootSeal)"/>
+          <circle cx="130" cy="104" r="20" fill="none" stroke="rgba(252,233,205,.48)" stroke-width="1"/>
+          <text x="130" y="112" text-anchor="middle" font-family="STKaiti,KaiTi,STSong,serif" font-size="23" font-weight="600" fill="#fcecd7">莹</text>
+        </g>
+      </g>
+    </svg>
+    <p class="boot-title">信正在赶来</p>
+    <p class="boot-note">稍等一下，正在把圣诞和生日装进信封。</p>
+    <div class="boot-bar" aria-hidden="true"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var loader = document.getElementById("boot-loader");
+  if(!loader) return;
+  var finished = false;
+  var timer = window.setTimeout(finish, 30000);
+  function finish(){
+    if(finished) return;
+    finished = true;
+    window.clearTimeout(timer);
+    loader.classList.add("is-done");
+    window.setTimeout(function(){
+      if(loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 700);
+  }
+  window.__finishBoot = finish;
+  window.addEventListener("load", finish, {once:true});
+})();
+</script>
 
 <canvas id="snowField" class="snow-field" aria-hidden="true"></canvas>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
@@ -3667,6 +3752,13 @@
     var bytes = new Uint8Array(bin.length);
     for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     docHtml = new TextDecoder("utf-8").decode(bytes);
+    frame.addEventListener("load", function(){
+      try{
+        if(frame && frame.contentDocument && frame.contentDocument.getElementById("mcover")){
+          if(window.__finishBoot) window.__finishBoot();
+        }
+      }catch(err){}
+    });
     frame.srcdoc = docHtml;
   }catch(err){}
   raw.textContent = "";
